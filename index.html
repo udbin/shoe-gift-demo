@@ -3,16 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>신발 선물 선택 플랫폼 (데모)</title>
+<title>선물대장</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<meta property="og:site_name" content="선물대장">
 <meta property="og:type" content="website">
 <meta property="og:title" content="선물이 도착했어요">
-<meta property="og:description" content="링크를 눌러 마음에 드는 신발과 사이즈를 골라 주세요.">
-<!-- 사이트 주소가 바뀌면 아래 두 줄의 주소 앞부분도 같이 바꾸세요 -->
-<meta property="og:url" content="https://feargreed.co.kr/shoe-gift-demo/">
-<meta property="og:image" content="https://feargreed.co.kr/shoe-gift-demo/og-image.png">
+<meta property="og:description" content="링크를 눌러 마음에 드는 선물을 골라 주세요.">
+<!-- 사이트 주소가 바뀌면 아래 og:url, og:image 두 줄의 주소도 같이 바꾸세요 -->
+<meta property="og:url" content="https://app.giftboss.co.kr/">
+<meta property="og:image" content="https://app.giftboss.co.kr/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
@@ -20,7 +22,8 @@
 <style>
 :root{--ink:#15181E;--sub:#5B6472;--line:#E3E6EB;--bg:#F4F5F7;--acc:#1F4FD8;--acct:#EAF0FF;--warn:#B4410E;--warnt:#FFF1E8;--bd:#C9CED6}
 *{box-sizing:border-box}
-body{margin:0;font-family:'Noto Sans KR',system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:15px;line-height:1.5}
+@font-face{font-family:'Pretendard';src:url('PretendardVariable.woff2') format('woff2');font-weight:45 920;font-style:normal;font-display:swap}
+body{margin:0;font-family:'Pretendard',system-ui,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:var(--ink);background:var(--bg);font-size:15px;line-height:1.5}
 button,input,select,textarea{font:inherit;color:inherit}
 h1,h2,p{margin:0}
 a{color:var(--acc)}
@@ -302,8 +305,8 @@ function loginView(){
 }
 function topBar(){
   var m=S.view==='mobile';
-  if(S.auth!=='in') return '<div class="top"><div class="brand">신발 선물 선택<span>데모</span></div></div>';
-  return '<div class="top"><div class="brand">신발 선물 선택<span>데모</span></div><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><div class="seg" role="navigation" aria-label="화면 전환"><a href="#home" class="'+(m?'':'on')+'">관리자</a><a href="#mobile" class="'+(m?'on':'')+'">직원 화면</a></div><button type="button" class="btn sm" data-a="logout">로그아웃</button></div></div>';
+  if(S.auth!=='in') return '<div class="top"><div class="brand" style="display:flex;align-items:center;gap:8px"><svg width="26" height="26" viewBox="0 0 120 120" aria-hidden="true" style="display:block"><polygon points="26,48 26,23 43,36 60,17 77,36 94,23 94,48" fill="#1F4FD8"/><circle cx="26" cy="20" r="4.5" fill="#1F4FD8"/><circle cx="60" cy="13" r="5" fill="#1F4FD8"/><circle cx="94" cy="20" r="4.5" fill="#1F4FD8"/><rect x="16" y="53" width="88" height="16" rx="3" fill="#1F4FD8"/><rect x="22" y="72" width="76" height="37" rx="3" fill="#1F4FD8"/><rect x="55" y="53" width="10" height="56" fill="#fff"/></svg><b style="font-size:17px;font-weight:800;letter-spacing:-0.02em">선물대장</b></div></div>';
+  return '<div class="top"><div class="brand" style="display:flex;align-items:center;gap:8px"><svg width="26" height="26" viewBox="0 0 120 120" aria-hidden="true" style="display:block"><polygon points="26,48 26,23 43,36 60,17 77,36 94,23 94,48" fill="#1F4FD8"/><circle cx="26" cy="20" r="4.5" fill="#1F4FD8"/><circle cx="60" cy="13" r="5" fill="#1F4FD8"/><circle cx="94" cy="20" r="4.5" fill="#1F4FD8"/><rect x="16" y="53" width="88" height="16" rx="3" fill="#1F4FD8"/><rect x="22" y="72" width="76" height="37" rx="3" fill="#1F4FD8"/><rect x="55" y="53" width="10" height="56" fill="#fff"/></svg><b style="font-size:17px;font-weight:800;letter-spacing:-0.02em">선물대장</b></div><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><div class="seg" role="navigation" aria-label="화면 전환"><a href="#home" class="'+(m?'':'on')+'">관리자</a><a href="#mobile" class="'+(m?'on':'')+'">직원 화면</a></div><button type="button" class="btn sm" data-a="logout">로그아웃</button></div></div>';
 }
 function loading(){ return '<div class="card"><div class="empty">'+(S.slow?'데이터를 아직 불러오지 못했어요. 연결 상태를 확인해 주세요.':'불러오는 중이에요…')+'</div></div>'; }
 function notices(){
